@@ -4,6 +4,26 @@ Route Model Context Protocol (MCP) tool calls to Python functions in your applic
 The router checks arguments, applies call limits, and records traces. Use qualified
 names such as `docs.search` and `web.search` to distinguish tools with the same name.
 
+## Windows workflow
+
+Open PowerShell in the folder containing `pyproject.toml`. Use Python 3.10 or newer.
+The [Windows guide](docs/Windows-Guide.pdf) walks through a tool call and explains
+the report with a worked example.
+
+```powershell
+python run_workflow.py
+```
+
+The [workflow script](run_workflow.py) runs 50 turns with seed 42 and saves
+`report.json` and `traces.json` in a new timestamped folder under `reports/`.
+It checks that all 50 turns finished, all three protocol checks passed, and no
+unhandled failures occurred. It also verifies that the trace export contains
+the number of spans listed in the report.
+
+Once [the workflow](.github/workflows/windows.yml) is on the default branch,
+select **Actions → Windows simulation → Run workflow** on GitHub.
+Download the **windows-simulation** artifact from the run summary.
+
 ## Try the simulation
 
 With Python 3.10 or newer, run this from the directory containing `pyproject.toml`.
@@ -114,7 +134,7 @@ ruff format --check .
 
 ## License and maintenance
 
-The project declares the MIT License. The referenced `LICENSE` file is missing
-from this checkout.
+The SDK, CLI, workflows and Windows guide use the [MIT License](LICENSE).
+The original SDK copyright notice still needs verification before redistribution.
 
-Maintained by [Ankit kumar](https://github.com/Ankitkumar1141).
+Author and maintainer: [Ankit kumar](https://github.com/Ankitkumar1141).
