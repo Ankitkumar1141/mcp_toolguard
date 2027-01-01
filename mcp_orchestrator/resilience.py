@@ -86,7 +86,7 @@ class CircuitBreakerConfig:
     def __post_init__(self) -> None:
         if self.failure_threshold < 1:
             raise ValueError("failure_threshold must be >= 1")
-        if self.recovery_timeout_seconds <= 0:
+        if not 0 < self.recovery_timeout_seconds < float("inf"):
             raise ValueError("recovery_timeout_seconds must be > 0")
         if self.half_open_max_calls < 1:
             raise ValueError("half_open_max_calls must be >= 1")
