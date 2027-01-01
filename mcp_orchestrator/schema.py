@@ -222,8 +222,9 @@ def _validate_node(
         if "multipleOf" in schema:
             divisor = schema["multipleOf"]
             if _is_json_number(divisor) and divisor > 0:
-                ratio = value / divisor
-                if not math.isclose(ratio, round(ratio), rel_tol=1e-9, abs_tol=1e-9):
+                from fractions import Fraction
+
+                if Fraction(str(value)) % Fraction(str(divisor)):
                     errors.append(
                         SchemaValidationErrorDetail(
                             path=path,
